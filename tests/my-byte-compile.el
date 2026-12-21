@@ -25,18 +25,14 @@
 
 ;;; Code:
 
-(require 'find-lisp)
+;; Treat warnings in our own code as errors.
+(setq byte-compile-error-on-warn t)
 
-(let ((files (find-lisp-find-files-internal
-              "."
-              (lambda (file dir)
-                (and (not (file-directory-p (expand-file-name file dir)))
-                     (string-match "\\.el$" file)
-                     (not (string-match "\\.dir-locals\\.el" file))))
-              (lambda (dir parent)
-                (not (or (member dir '("." ".." ".git" ".svn" "deps" "tests"))
-                         (file-symlink-p (expand-file-name dir parent))))))))
-  (dolist (file files)
-    (byte-compile-file file)))
+;; Compile project files only.
+(dolist (file (directory-files "." t "\\.el\\'"))
+  (unless (file-directory-p file)
+    (unless (byte-compile-file file)
+      (kill-emacs 1))))
 
+;;; my-byte-compile.el ends here
 ;;; my-byte-compile.el ends here
