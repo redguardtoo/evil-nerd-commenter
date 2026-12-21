@@ -467,25 +467,11 @@ Code snippets embedded in Org-mode is identified and right `major-mode' is used.
   "Comment or uncomment region from START to END."
   (funcall evilnc-comment-or-uncomment-region-function start end))
 
-(defun evilnc--current-line-num ()
-  "Get current line number."
-  (save-restriction
-    (widen)
-    (save-excursion
-      (beginning-of-line)
-      (1+ (count-lines 1 (point))))))
-
-(defun evilnc--get-line-num (position)
-  "Get line number at POSITION."
-  (save-excursion
-    (goto-char position)
-    (evilnc--current-line-num)))
-
 (defun evilnc--find-destination-linenum (last-digits)
   "Find closest line whose line number ends with digit LAST-DIGITS.
 If LAST-DIGITS is 16, line 16, line 116, and line 216 are candidates.
 Then if current line is 17, 16 is the final result."
-  (let* ((cur-line-num (evilnc--current-line-num))
+  (let* ((cur-line-num (line-number-at-pos nil t))
          (r 1)
          (l (length (number-to-string last-digits))))
     (while (> l 0)
@@ -507,7 +493,7 @@ Then if current line is 17, 16 is the final result."
         (when (setq rlt (evilnc--get-one-paragraph-region))
           (setq b (nth 0 rlt))
           (setq e (nth 1 rlt))
-          (setq linenum (evilnc--get-line-num e)))
+          (setq linenum (line-number-at-pos e t)))
 
         ;; Original algorithm select all paragraph and comment once
         ;; New algorithm comment paragraph by paragraph
