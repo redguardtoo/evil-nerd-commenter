@@ -29,12 +29,11 @@
 (defvar evil-state)
 
 (defun evilnc--check-fonts (fonts-under-cursor fonts-list)
-  "Check whether FONTS-UNDER-CURSOR among FONTS-LIST."
-  (delq nil
-        (mapcar #'(lambda (f)
-                    ;; learn this trick from flyspell
-                    (member f fonts-list))
-                fonts-under-cursor)))
+  "Check whether any font in FONTS-UNDER-CURSOR is in FONTS-LIST."
+  (catch 'found
+    (dolist (font fonts-under-cursor)
+      (when (memq font fonts-list)
+        (throw 'found t)))))
 
 (defun evilnc-web-mode-comment-p (&optional pos)
   "Check whether the code at POS is comment.
