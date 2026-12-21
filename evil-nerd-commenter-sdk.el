@@ -45,7 +45,8 @@
 
 (defun evilnc-fonts-at-point (pos)
   "Get font faces at POS."
-  (let* ((fontfaces (if (> pos 0) (get-text-property pos 'face))))
+  (let ((fontfaces (when (> pos 0)
+                     (get-text-property pos 'face))))
     (if (listp fontfaces) fontfaces (list fontfaces))))
 
 (defun evilnc-pure-comment-p (pos)
