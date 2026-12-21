@@ -645,8 +645,12 @@ CORRECT comment syntax will be used for C++/Java/Javascript."
 
       (evilnc--goto-line (car orig-pos))
       ;; make sure we stay on original line
-      (goto-char (min (+ (line-beginning-position) (cdr orig-pos))
-                      (1- (line-end-position))))))))
+      (let ((beg (line-beginning-position))
+            (end (line-end-position)))
+        (goto-char
+         (max beg
+              (min (+ beg (cdr orig-pos))
+                   (1- end)))))))))
 
 ;;;###autoload
 (defun evilnc-copy-and-comment-lines (&optional num)
