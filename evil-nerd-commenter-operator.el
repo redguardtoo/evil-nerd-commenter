@@ -143,6 +143,14 @@ Or expand the region to contain whole lines."
 (evil-define-operator evilnc-comment-operator (start end type)
   "Comments text from START to END with TYPE."
   (interactive "<R>")
+  ;; If `evil-respect-visual-line-mode' is on, "gcc" passes a `screen-line'
+  ;; range, which may start or end inside a wrapped line.  Use whole lines.
+  (when (eq type 'screen-line)
+    (let* ((range (evil-expand start (max start (1- end)) 'line)))
+      (setq start (evil-range-beginning range)
+            end (evil-range-end range)
+            type 'line)))
+
   (cond
    ((eq type 'block)
     (let* ((newpos (evilnc-expand-to-whole-comment-or-line start end) ))

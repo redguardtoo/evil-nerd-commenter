@@ -321,5 +321,25 @@
                        "// comment begin\n// hello\n// comment end"))
       (should (eq major-mode 'js-mode)))))
 
+(ert-deftest evilnc-test-evil-comment-operator-screen-line ()
+  "Test ranges of type `screen-line'.
+Evil passes them for \"gcc\" if `evil-respect-visual-line-mode' is on."
+  (with-temp-buffer
+    (insert ";; line a\n;; line b\n;; line c\n")
+    (emacs-lisp-mode)
+    (evil-mode)
+    (font-lock-ensure (point-min) (point-max))
+    ;; press "gcc" on the first line, the next comment is not touched
+    (evilnc-comment-operator 1 11 'screen-line)
+    (should (string= (buffer-string) "line a\n;; line b\n;; line c\n")))
+
+  (with-temp-buffer
+    (insert "(foo bar)\n(next)\n")
+    (emacs-lisp-mode)
+    (evil-mode)
+    ;; press "gcc" on a wrapped line, the whole line is commented
+    (evilnc-comment-operator 6 11 'screen-line)
+    (should (string= (buffer-string) ";; (foo bar)\n(next)\n"))))
+
 (ert-run-tests-batch-and-exit)
 ;;; evil-nerd-commenter-tests.el ends here
