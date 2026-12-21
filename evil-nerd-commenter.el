@@ -987,7 +987,7 @@ If NUM is nil, comment out current paragraph.  This command uses `comment-box'."
            (comment-box b e 1))
          num))))
 
-    (unless (eq (evilnc-guess-position-at-point) orig-pos)
+    (unless (equal (evilnc-guess-position-at-point) orig-pos)
       (evilnc--goto-line (car orig-pos))
       ;; make sure we stay on original line
       (goto-char (min (+ (line-beginning-position) (cdr orig-pos))
