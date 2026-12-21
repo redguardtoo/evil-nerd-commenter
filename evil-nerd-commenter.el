@@ -821,7 +821,9 @@ if NO-EMACS-KEYBINDINGS is t, we don't define keybindings in EMACS mode."
       (setq searching t)
       (while searching
         ;; C/C++ might use "/* " as comment-start
-        (setq start (search-forward (string-trim comment-start) (point-max) t))
+        (setq start (search-forward (regexp-quote (string-trim comment-start))
+                                    (point-max)
+                                    t))
         ;; OK, it's comment
         (cond
          ((not start)
@@ -848,10 +850,10 @@ if NO-EMACS-KEYBINDINGS is t, we don't define keybindings in EMACS mode."
             ;; could be multi-lines comment
             (let* ((a (split-string str "[\r\n]+"))
                    (pre-pattern (concat "^[ \t]*["
-                                        (string-trim comment-start)
+                                        (regexp-quote (string-trim comment-start))
                                         "]*[ \t]*"))
                    (post-pattern (concat "[ \t]*["
-                                         (string-trim comment-end)
+                                         (regexp-quote (string-trim comment-end))
                                          "]*[ \t]*$")))
               ;; remove empty lines
               (setq a (delq nil (mapcar (lambda (s)
