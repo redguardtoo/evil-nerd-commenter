@@ -290,26 +290,15 @@ See http://lists.gnu.org/archive/html/bug-gnu-emacs/2013-03/msg00891.html."
      ;; So we also need hack the `comment-start' and `comment-end'.
      ((and (string= "" comment-end)
            (member major-mode evilnc-cpp-like-comment-syntax-modes))
-      (let* ((comment-start-old comment-start)
-             (comment-end-old comment-end)
-             (comment-start-skip-old comment-start-skip)
-             (comment-end-skip-old comment-end-skip))
+      (let* ((comment-start "/* ")
+             (comment-start "/* ")
+             (comment-start-skip "\\(//+\\|/\\*+\\)\\s *")
+             (comment-end-skip "[   ]*\\(\\s>\\|\\*+/\\)"))
+        (funcall fn (region-beginning) (region-end))))
 
-        ;; use C comment syntax temporarily
-        (setq comment-start "/* ")
-        (setq comment-end " */")
-        (setq comment-start-skip "\\(//+\\|/\\*+\\)\\s *")
-        (setq comment-end-skip "[   ]*\\(\\s>\\|\\*+/\\)")
-
-        (funcall fn (region-beginning) (region-end))
-
-        ;; Restore the original comment syntax
-        (setq comment-start comment-start-old)
-        (setq comment-end comment-end-old)
-        (setq comment-start-skip comment-start-skip-old)
-        (setq comment-end-skip comment-end-skip-old)))
      ;; just comment out the region
-     (t (funcall fn (region-beginning) (region-end)))))
+     (t
+      (funcall fn (region-beginning) (region-end)))))
 
    ;; Select more than one line
    (t
