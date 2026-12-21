@@ -25,6 +25,7 @@
 
 ;;; Code:
 
+(require 'syntax)
 (require 'evil nil t)
 (defvar evil-state)
 
@@ -75,14 +76,18 @@
 Please note the white spaces out of comment is treated as comment,
 or else we can't select multiple lines comment."
   (cond
-   ((or (< pos (point-min)) (> pos (point-max)))
+   ((or (< pos (point-min)) (>= pos (point-max)))
     nil)
+
    ((not (evilnc-fonts-at-point pos))
     ;; character under cursor is SPACE or TAB
     ;; and out of comment
-    (evilnc-whitespace-p pos))
+    (or (evilnc-whitespace-p pos)
+        (nth 4 (syntax-ppss pos))))
+
    (t
-    (evilnc-pure-comment-p pos))))
+    (or (evilnc-pure-comment-p pos)
+        (nth 4 (syntax-ppss pos))))))
 
 (defun evilnc-comment-delimiter-p (position)
   "Is character at POSITION a comment delimiter?"
