@@ -1,18 +1,19 @@
 ;;; evil-nerd-commenter.el --- Comment/uncomment lines efficiently. Like Nerd Commenter in Vim  -*- lexical-binding: t -*-
 
-;; Author: Chen Bin <chenbin.sh@gmail.com>
+;; Author: Chen Bin
 
-;; URL: http://github.com/redguardtoo/evil-nerd-commenter
-;; Version: 3.6.1
-;; Package-Requires: ((emacs "26.1"))
+;; Version: 3.6.2
+;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: convenience evil
-;;
-;; This file is not part of GNU Emacs.
+;; URL: http://github.com/redguardtoo/evil-nerd-commenter
+
+;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Credits:
-
 ;; - Lally Oppenheimer added the support for text-object in Evil
 ;; - Tom Willemse provided the fix to make Emacs 24.4 work
+
+;; This file is not part of GNU Emacs.
 
 ;;; License:
 
@@ -31,7 +32,6 @@
 
 ;;; Commentary:
 
-;;
 ;; This program emulates nerd-commenter.vim by Marty Grenfell.
 ;;
 ;; It helps you comment/uncomment multiple lines without selecting them.
@@ -236,7 +236,7 @@ A function to return t or nil."
     (widen)
     (goto-char (point-min))
     (if (eq selective-display t)
-      (re-search-forward "[\n\C-m]" nil 'end (1- line-num))
+        (re-search-forward "[\n\C-m]" nil 'end (1- line-num))
       (forward-line (1- line-num)))))
 
 (defun evilnc--fix-buggy-major-modes ()
@@ -291,9 +291,9 @@ See http://lists.gnu.org/archive/html/bug-gnu-emacs/2013-03/msg00891.html."
      ((and (string= "" comment-end)
            (member major-mode evilnc-cpp-like-comment-syntax-modes))
       (let* ((comment-start-old comment-start)
-            (comment-end-old comment-end)
-            (comment-start-skip-old comment-start-skip)
-            (comment-end-skip-old comment-end-skip))
+             (comment-end-old comment-end)
+             (comment-start-skip-old comment-start-skip)
+             (comment-end-skip-old comment-end-skip))
 
         ;; use C comment syntax temporarily
         (setq comment-start "/* ")
@@ -539,8 +539,8 @@ Then if current line is 17, 16 is the final result."
           (if (<= (line-beginning-position) e)
               (throw 'break i)))
 
-          (t
-           (throw 'break i)))
+         (t
+          (throw 'break i)))
 
         (setq i (1+ i))))))
 
@@ -657,7 +657,7 @@ CORRECT comment syntax will be used for C++/Java/Javascript."
       (evilnc--goto-line (car orig-pos))
       ;; make sure we stay on original line
       (goto-char (min (+ (line-beginning-position) (cdr orig-pos))
-                     (1- (line-end-position))))))))
+                      (1- (line-end-position))))))))
 
 ;;;###autoload
 (defun evilnc-copy-and-comment-lines (&optional num)

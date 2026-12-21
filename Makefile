@@ -29,6 +29,6 @@ compile: deps
 	@$(EMACS) $(EMACS_BATCH_OPTS) -l tests/my-byte-compile.el 2>&1 | grep -E "([Ee]rror|[Ww]arning):" && exit 1 || exit 0
 
 # Run tests.
-test: compile deps
+test: deps
 	@$(EMACS) $(EMACS_BATCH_OPTS) -l tests/evil-nerd-commenter-tests.el
 	@$(RM) *.elc

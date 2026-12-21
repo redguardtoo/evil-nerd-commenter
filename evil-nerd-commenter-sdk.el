@@ -103,7 +103,7 @@ or else we can't select multiple lines comment."
 
 (defun evilnc-sdk-expand-to-contain-whole-lines (start end)
   "Expand region between START and END so the region contain whole lines.
-Return new range like '(region_begin . region_end)."
+Return new range like (cons region_begin region_end)."
   (save-excursion
     ;; Another work around for evil-visual-line bug:
     ;; In `evil-mode', if we use hotkey V or `evil-visual-line' to select line,

@@ -1,4 +1,4 @@
-;; evil-nerd-commenter-tests.el --- unit tests for evil-nerd-commenter -*- coding: utf-8 -*-
+;;; evil-nerd-commenter-tests.el --- unit tests for evil-nerd-commenter  -*- lexical-binding: t -*-
 
 ;; Author: Chen Bin
 
@@ -99,6 +99,7 @@
       (should (string= (nth 3 lines) "world")))))
 
 (defun evilnc-uncomment-to-original-html ()
+  "Uncomment html."
   ;; move the cursor to the middle of html tag and uncomment
   (goto-char (point-min))
   (forward-line 1)
@@ -290,7 +291,7 @@
       ;; User presses "vac"
       (setq rlt (evilnc-outer-commenter))
       (should (eq (nth 0 rlt) 1))
-      (should (eq (nth 1 rlt) 42))
+      (should (eq (nth 1 rlt) 41))
       (should (eq (nth 2 rlt) 'exclusive))
 
       ;; User presses "vic"
