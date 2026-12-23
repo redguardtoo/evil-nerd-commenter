@@ -375,6 +375,5 @@ Regression test for issue #137."
       (evilnc-comment-or-uncomment-lines 3)
       (should (equal (buffer-string) original)))))
 
-;; (ert-run-tests-batch-and-exit)
-(ert-run-tests-batch-and-exit 'evilnc-test-comment-multiple-lines)
+(ert-run-tests-batch-and-exit)
 ;;; evil-nerd-commenter-tests.el ends here
