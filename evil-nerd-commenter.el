@@ -2,7 +2,7 @@
 
 ;; Author: Chen Bin
 
-;; Version: 3.6.2
+;; Version: 3.6.3
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: convenience evil
 ;; URL: http://github.com/redguardtoo/evil-nerd-commenter
@@ -291,7 +291,7 @@ See http://lists.gnu.org/archive/html/bug-gnu-emacs/2013-03/msg00891.html."
      ((and (string= "" comment-end)
            (member major-mode evilnc-cpp-like-comment-syntax-modes))
       (let* ((comment-start "/* ")
-             (comment-start "/* ")
+             (comment-end " */")
              (comment-start-skip "\\(//+\\|/\\*+\\)\\s *")
              (comment-end-skip "[   ]*\\(\\s>\\|\\*+/\\)"))
         (funcall fn (region-beginning) (region-end))))

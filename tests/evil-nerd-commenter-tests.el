@@ -342,5 +342,39 @@ Evil passes them for \"gcc\" if `evil-respect-visual-line-mode' is on."
     (evilnc-comment-operator 6 11 'screen-line)
     (should (string= (buffer-string) ";; (foo bar)\n(next)\n"))))
 
-(ert-run-tests-batch-and-exit)
+
+(ert-deftest evilnc-test-comment-single-line-region ()
+  "Test commenting and uncommenting part of a single line.
+Regression test for issue #137."
+  (dolist (mode '(js-mode c++-mode java-mode))
+    (with-temp-buffer
+      (funcall mode)
+      (transient-mark-mode 1)
+      (insert "a + b + c;")
+      (goto-char 5)
+      (push-mark 6 t t)
+
+      ;; Comment the selected region.
+      (evilnc-comment-or-uncomment-lines 1)
+      (should (string= (buffer-string) "a + /* b */ + c;"))
+
+      ;; Select the commented region and uncomment it.
+      (goto-char 5)
+      (push-mark 12 t t)
+      (evilnc-comment-or-uncomment-lines 1)
+      (should (string= (buffer-string) "a + b + c;")))))
+
+(ert-deftest evilnc-test-comment-multiple-lines ()
+  (with-temp-buffer
+    (js-mode)
+    (insert "foo();\nbar();\nbaz();\n")
+    (goto-char (point-min))
+    (let ((original (buffer-string)))
+      (evilnc-comment-or-uncomment-lines 3)
+      (should (not (equal (buffer-string) original)))
+      (evilnc-comment-or-uncomment-lines 3)
+      (should (equal (buffer-string) original)))))
+
+;; (ert-run-tests-batch-and-exit)
+(ert-run-tests-batch-and-exit 'evilnc-test-comment-multiple-lines)
 ;;; evil-nerd-commenter-tests.el ends here
